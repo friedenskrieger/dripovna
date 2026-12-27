@@ -1,0 +1,48 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #09040d;
+    font-family: "Courier New", monospace;
+}
+
+.screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+}
+
+#message {
+    color: #ff86df;
+    font-size: clamp(24px, 5vw, 55px);
+    text-align: center;
+    text-shadow:
+        0 0 5px white,
+        0 0 10px #ff4fc8,
+        0 0 25px #ff4fc8,
+        0 0 45px #ff4fc8;
+}
+
+.cursor {
+    width: 10px;
+    height: 40px;
+    margin-left: 8px;
+    background: #ff86df;
+    box-shadow: 0 0 15px #ff4fc8;
+    animation: blink 0.8s steps(2) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
