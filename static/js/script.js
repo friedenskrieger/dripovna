@@ -12,3 +12,28 @@ const typing = setInterval(() => {
         clearInterval(typing);
     }
 }, 110);
+const surpriseButton = document.getElementById("surpriseButton");
+
+surpriseButton.addEventListener("click", () => {
+    // Создаём 25 сердечек
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("span");
+
+        heart.classList.add("floating-heart");
+        heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.animationDelay = Math.random() * 0.5 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 2500);
+    }
+    output.textContent = "твой раф уже оплачен ♡";
+
+    surpriseButton.textContent = "МИССИЯ ВЫПОЛНЕНА";
+    surpriseButton.disabled = true;
+});

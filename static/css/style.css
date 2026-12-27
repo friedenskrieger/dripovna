@@ -30,6 +30,7 @@ body {
         0 0 10px #ff4fc8,
         0 0 25px #ff4fc8,
         0 0 45px #ff4fc8;
+    animation: neon 2s infinite alternate;
 }
 
 .cursor {
@@ -44,5 +45,244 @@ body {
 @keyframes blink {
     50% {
         opacity: 0;
+    }
+}
+
+@keyframes neon {
+    from {
+        text-shadow:
+            0 0 5px white,
+            0 0 10px #ff4fc8,
+            0 0 25px #ff4fc8;
+    }
+
+    to {
+        text-shadow:
+            0 0 10px white,
+            0 0 20px #ff4fc8,
+            0 0 45px #ff4fc8,
+            0 0 70px #ff4fc8;
+    }
+}
+
+.computer {
+    width: min(750px, 95vw);
+    padding: 18px;
+    background: #180d20;
+    border: 2px solid #ff4fc8;
+    border-radius: 12px;
+    box-shadow:
+        0 0 15px #ff4fc8,
+        0 0 40px #a600ff,
+        inset 0 0 20px #ff4fc833;
+}
+
+.computer-header,
+.computer-footer {
+    display: flex;
+    justify-content: space-between;
+    color: #ff86df;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.computer-header {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ff4fc855;
+}
+
+.computer-footer {
+    padding-top: 15px;
+    border-top: 1px solid #ff4fc855;
+}
+
+.status {
+    color: #ff86df;
+    text-shadow: 0 0 8px #ff4fc8;
+}
+
+.computer-screen {
+    min-height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 10px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.stars span {
+    position: absolute;
+    color: #ff86df;
+    text-shadow:
+        0 0 5px #ff4fc8,
+        0 0 15px #ff4fc8;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* Положение звёзд */
+
+.stars span:nth-child(1) {
+    top: 10%;
+    left: 15%;
+    font-size: 24px;
+}
+
+.stars span:nth-child(2) {
+    top: 25%;
+    left: 80%;
+    font-size: 18px;
+}
+
+.stars span:nth-child(3) {
+    top: 70%;
+    left: 12%;
+    font-size: 30px;
+}
+
+.stars span:nth-child(4) {
+    top: 80%;
+    left: 85%;
+    font-size: 22px;
+}
+
+.stars span:nth-child(5) {
+    top: 15%;
+    left: 65%;
+    font-size: 16px;
+}
+
+.stars span:nth-child(6) {
+    top: 55%;
+    left: 90%;
+    font-size: 28px;
+}
+
+.stars span:nth-child(7) {
+    top: 90%;
+    left: 35%;
+    font-size: 20px;
+}
+
+.stars span:nth-child(8) {
+    top: 40%;
+    left: 5%;
+    font-size: 16px;
+}
+
+.stars span:nth-child(9) {
+    top: 35%;
+    left: 92%;
+    font-size: 24px;
+}
+
+.stars span:nth-child(10) {
+    top: 85%;
+    left: 65%;
+    font-size: 14px;
+}
+
+.stars span:nth-child(11) {
+    top: 5%;
+    left: 40%;
+    font-size: 18px;
+}
+
+.stars span:nth-child(12) {
+    top: 60%;
+    left: 25%;
+    font-size: 22px;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.surprise-button {
+    margin-top: 30px;
+    padding: 16px 28px;
+
+    background: #170b1d;
+    border: 1px solid #ff86df;
+    border-radius: 6px;
+
+    color: #ff86df;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 8px #ff4fc8,
+        inset 0 0 8px #ff4fc8;
+
+    transition: 0.3s;
+}
+
+.surprise-button:hover {
+    background: #ff4fc8;
+    color: white;
+
+    box-shadow:
+        0 0 15px #ff4fc8,
+        0 0 35px #ff4fc8;
+
+    transform: scale(1.05);
+}
+
+.surprise-button:active {
+    transform: scale(0.95);
+}
+
+.surprise-button:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+}
+
+.floating-heart {
+    position: fixed;
+    z-index: 1000;
+
+    color: #ff86df;
+    font-size: 30px;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 5px #ff4fc8,
+        0 0 15px #ff4fc8;
+
+    animation: heart-float 2.5s ease-out forwards;
+}
+
+@keyframes heart-float {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.5) rotate(0deg);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.5) rotate(30deg);
     }
 }
